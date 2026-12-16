@@ -1,0 +1,45 @@
+# CI runbook
+
+## Workflows
+
+| Workflow    | File                                | Triggers                                                                         | Browsers              | Purpose                      |
+| ----------- | ----------------------------------- | -------------------------------------------------------------------------------- | --------------------- | ---------------------------- |
+| CI          | `.github/workflows/ci.yml`          | `pull_request`, push to `main`, push to `spike/**`                               | `chromium` only       | Required checks for every PR |
+| E2E nightly | `.github/workflows/e2e-nightly.yml` | nightly `schedule` (03:00 UTC), `release: published`, manual `workflow_dispatch` | `chromium` + `webkit` | Full cross-browser sweep     |
+
+Both workflows use Node from `.nvmrc` (`26`) and the npm cache. PR CI cancels superseded runs on the same ref (`concurrency.cancel-in-progress: true`).
+
+## PR CI jobs (required checks)
+
+| Check       | Command                                  | Notes                                                                             |
+| ----------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
+| `lint`      | `npm run lint`                           | ESLint flat config                                                                |
+| `typecheck` | `npm run typecheck`                      | `tsc --noEmit`                                                                    |
+| `unit`      | `npm run test:coverage`                  | Vitest with v8 coverage                                                           |
+| `build`     | `npm run build`                          | Production build                                                                  |
+| `e2e`       | `npx playwright test --project=chromium` | `webServer` runs `npm run build && npm start`; uploads the HTML report on failure |
+
+## Browser policy
+
+- **Every PR:** `chromium` only. All functional, locale and RTL specs run under `chromium` — the `chromium` Playwright project runs every spec in `e2e/` with no skips, filters or `testIgnore`. RTL specs added from T3 onward (`e2e/i18n.spec.ts`, `e2e/demo-rtl.spec.ts`) therefore run in the PR `e2e` job automatically.
+- **Nightly + release only:** the full suite across `chromium` and `webkit`, in `e2e-nightly.yml`. `webkit` is never installed or executed on PRs.
+- Browser selection is done by `--project` in the workflow command, never by skipping tests in the spec files. Locally, `npm run test:e2e` runs both projects; use `npx playwright test --project=chromium` to match PR CI.
+
+## Branch protection (manual, founder-owned)
+
+`main` must require the five PR CI checks before merging. The agent does not change branch protection settings without approval.
+
+1. Open **Settings → Branches** (or **Rules → Rulesets**) for the repository.
+2. Add a branch protection rule / ruleset targeting `main`.
+3. Enable **Require a pull request before merging**.
+4. Enable **Require status checks to pass before merging** and add the required checks: `lint`, `typecheck`, `unit`, `build`, `e2e`.
+5. Enable **Require branches to be up to date before merging** (optional, recommended).
+6. Save.
+
+With the rule in place, a PR with a failing required check shows the merge button disabled and cannot be merged until the check passes or the rule is relaxed by an owner. A deliberately red PR (for example a failing `unit` test) is the acceptance test for this configuration.
+
+## Troubleshooting
+
+- **`npm ci` fails:** run `npm install` locally and commit the updated `package-lock.json`. No dependency ranges — every version is exact-pinned.
+- **e2e fails waiting for webServer:** the `webServer` command builds and starts the production server on `http://localhost:3000`; check the `playwright-report` artifact uploaded by the job.
+- **Nightly-only failure:** reproduce locally with `npx playwright install --with-deps chromium webkit` then `npm run test:e2e`.
