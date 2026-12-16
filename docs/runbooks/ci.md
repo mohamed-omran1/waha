@@ -38,6 +38,14 @@ Both workflows use Node from `.nvmrc` (`26`) and the npm cache. PR CI cancels su
 
 With the rule in place, a PR with a failing required check shows the merge button disabled and cannot be merged until the check passes or the rule is relaxed by an owner. A deliberately red PR (for example a failing `unit` test) is the acceptance test for this configuration.
 
+## Verification evidence (T2)
+
+- Green PR CI run: <https://github.com/mohamed-omran1/waha/actions/runs/49837492463> — screenshot: `docs/evidence/t2/ci-green-pr1.png`
+- Red PR CI run from the throwaway `spike/ci-red` branch (`expect(1).toBe(2)` sentinel): <https://github.com/mohamed-omran1/waha/actions/runs/49838024506> — screenshot: `docs/evidence/t2/ci-red-run.png`. Only `unit` failed; `lint`, `typecheck`, `build` and `e2e` passed.
+- Reverted spike run (sentinel removed): <https://github.com/mohamed-omran1/waha/actions/runs/49838339061> — all jobs green. The spike branch and PR were then closed and deleted.
+- Nightly command verified locally on this branch: `npx playwright test --project=chromium --project=webkit` — 2 passed (smoke spec in both browsers).
+- Branch protection: not enabled at the time of writing — steps above are pending owner action.
+
 ## Troubleshooting
 
 - **`npm ci` fails:** run `npm install` locally and commit the updated `package-lock.json`. No dependency ranges — every version is exact-pinned.
