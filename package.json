@@ -18,10 +18,12 @@
   },
   "dependencies": {
     "next": "16.5.2",
+    "next-intl": "4.17.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.12",

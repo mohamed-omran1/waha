@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "title": "Waha",
+    "description": "A calm focus sanctuary that rewards you for showing up."
+  },
+  "home": {
+    "heading": "Waha",
+    "tagline": "Your focus sanctuary grows with every session."
+  },
+  "languageSwitcher": {
+    "label": "Language",
+    "locales": {
+      "en": "English",
+      "ar": "Arabic"
+    }
+  }
+}
