@@ -2,10 +2,11 @@
 
 ## Workflows
 
-| Workflow    | File                                | Triggers                                                                         | Browsers              | Purpose                      |
-| ----------- | ----------------------------------- | -------------------------------------------------------------------------------- | --------------------- | ---------------------------- |
-| CI          | `.github/workflows/ci.yml`          | `pull_request`, push to `main`, push to `spike/**`                               | `chromium` only       | Required checks for every PR |
-| E2E nightly | `.github/workflows/e2e-nightly.yml` | nightly `schedule` (03:00 UTC), `release: published`, manual `workflow_dispatch` | `chromium` + `webkit` | Full cross-browser sweep     |
+| Workflow                | File                                     | Triggers                                                                         | Browsers              | Purpose                                    |
+| ----------------------- | ---------------------------------------- | -------------------------------------------------------------------------------- | --------------------- | ------------------------------------------ |
+| CI                      | `.github/workflows/ci.yml`               | `pull_request`, push to `main`, push to `spike/**`                               | `chromium` only       | Required checks for every PR               |
+| E2E nightly             | `.github/workflows/e2e-nightly.yml`      | nightly `schedule` (03:00 UTC), `release: published`, manual `workflow_dispatch` | `chromium` + `webkit` | Full cross-browser sweep                   |
+| Update visual snapshots | `.github/workflows/update-snapshots.yml` | manual `workflow_dispatch`                                                       | `chromium` on Linux   | Regenerate Playwright screenshot baselines |
 
 Both workflows use Node from `.nvmrc` (`26`) and the npm cache. PR CI cancels superseded runs on the same ref (`concurrency.cancel-in-progress: true`).
 
@@ -45,6 +46,20 @@ With the rule in place, a PR with a failing required check shows the merge butto
 - Reverted spike run (sentinel removed): <https://github.com/mohamed-omran1/waha/actions/runs/49838339061> — all jobs green. The spike branch and PR were then closed and deleted.
 - Nightly command verified locally on this branch: `npx playwright test --project=chromium --project=webkit` — 2 passed (smoke spec in both browsers).
 - Branch protection: not enabled at the time of writing — steps above are pending owner action.
+
+## Visual snapshot baselines
+
+Playwright screenshot comparisons are rendered differently on Windows/macOS than on
+the Linux CI runner, so committed baselines are always generated on Linux:
+
+1. Run the **Update visual snapshots** workflow (`workflow_dispatch`) on the branch.
+2. Download the `playwright-snapshots` artifact (it contains
+   `e2e/design.spec.ts-snapshots/*-chromium-linux.png`).
+3. Commit the PNGs and push; the PR `e2e` job then compares against the Linux
+   baseline. Locally, run the design spec with `--update-snapshots` only to inspect
+   changes — never commit a `*-win32.png` or `*-darwin.png` baseline.
+
+`e2e/design.spec.ts` uses `maxDiffPixelRatio: 0.01` for `/ar/design` at 390×844.
 
 ## Troubleshooting
 

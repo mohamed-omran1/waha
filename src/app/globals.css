@@ -1,1 +1,251 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/* The logical-properties fixture intentionally contains physical utilities. */
+@source not "../../tests/fixtures";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Waha design tokens — "Oasis at night"
+ * Palette: deep night greens/teals + warm gold + sand neutrals (PRD §7.1).
+ * Rule: components consume tokens only. Never write raw hex values outside
+ * this file. Every documented pair is contrast-tested in
+ * tests/unit/contrast.test.ts and listed in docs/design-tokens.md.
+ */
+@theme static {
+  /* ---- Palette primitives: Night (deep green/teal) ---- */
+  --color-night-950: #04100e;
+  --color-night-900: #071a17;
+  --color-night-800: #0b2621;
+  --color-night-700: #10352e;
+  --color-night-600: #16483e;
+  --color-night-500: #1f6154;
+  --color-night-400: #2f7f6f;
+  --color-night-300: #57a192;
+  --color-night-200: #93c4b8;
+  --color-night-100: #cbe2dc;
+  --color-night-50: #eaf4f1;
+
+  /* ---- Palette primitives: Warm gold ---- */
+  --color-gold-700: #6e5010;
+  --color-gold-600: #8a6516;
+  --color-gold-500: #a87e1f;
+  --color-gold-400: #c79a2e;
+  --color-gold-300: #e0bc63;
+  --color-gold-200: #f0d9a0;
+  --color-gold-100: #f8edd3;
+
+  /* ---- Palette primitives: Sand neutrals ---- */
+  --color-sand-50: #fbf8f2;
+  --color-sand-100: #f5efe4;
+  --color-sand-200: #eae1d1;
+  --color-sand-300: #d8cbb5;
+  --color-sand-400: #b9a98d;
+  --color-sand-500: #8f8067;
+  --color-sand-600: #6b5f4c;
+  --color-sand-700: #4a4135;
+
+  /* ---- Semantic tokens: light theme (default) ---- */
+  --color-background: var(--color-sand-50);
+  --color-foreground: var(--color-night-900);
+  --color-card: #fffdf8;
+  --color-card-foreground: var(--color-night-900);
+  --color-popover: #fffdf8;
+  --color-popover-foreground: var(--color-night-900);
+  --color-primary: var(--color-night-700);
+  --color-primary-foreground: var(--color-sand-50);
+  --color-secondary: var(--color-sand-200);
+  --color-secondary-foreground: var(--color-night-900);
+  --color-muted: var(--color-sand-200);
+  --color-muted-foreground: var(--color-sand-700);
+  --color-accent: var(--color-gold-200);
+  --color-accent-foreground: var(--color-night-900);
+  --color-gold: var(--color-gold-600);
+  --color-destructive: #8a3b2e;
+  --color-border: var(--color-sand-300);
+  --color-input: var(--color-sand-500);
+  --color-ring: var(--color-gold-600);
+
+  /* ---- Typography ---- */
+  --font-latin-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-latin-text:
+    var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic-display: var(--font-noto-naskh-arabic), "Noto Naskh Arabic", serif;
+  --font-arabic-text: var(--font-noto-sans-arabic), "Noto Sans Arabic", ui-sans-serif, sans-serif;
+  /* Locale-aware aliases: overridden for :lang(ar) in the base layer. */
+  --font-display: var(--font-latin-display);
+  --font-text: var(--font-latin-text);
+
+  /* ---- Type scale (size / line-height) ---- */
+  --text-display-xl: 3.5rem;
+  --text-display-xl--line-height: 1.05;
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.1;
+  --text-title: 2rem;
+  --text-title--line-height: 1.2;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.3;
+  --text-subheading: 1.25rem;
+  --text-subheading--line-height: 1.4;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.65;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.55;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.45;
+
+  /* ---- Spacing ---- */
+  --spacing: 0.25rem;
+  --spacing-section: 4.5rem;
+  --spacing-gutter: 1.5rem;
+
+  /* ---- Radii ---- */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease-soft-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+  --duration-breathe: 1200ms;
+  --animate-breathe: waha-breathe var(--duration-breathe) var(--ease-soft-in-out) infinite;
+  --animate-rise: waha-rise var(--duration-slow) var(--ease-soft-out) both;
+
+  /* ---- Elevation ---- */
+  --shadow-e1: 0 1px 2px rgb(4 16 14 / 0.06), 0 1px 1px rgb(4 16 14 / 0.04);
+  --shadow-e2: 0 4px 12px rgb(4 16 14 / 0.08), 0 1px 2px rgb(4 16 14 / 0.05);
+  --shadow-e3: 0 12px 32px rgb(4 16 14 / 0.14), 0 2px 6px rgb(4 16 14 / 0.08);
+}
+
+@keyframes waha-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes waha-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*
+ * Dark theme. Applied via the `.dark` class on <html> (or a subtree).
+ * Palette parity with light: every semantic pair is contrast-tested.
+ */
+.dark {
+  color-scheme: dark;
+  --color-background: var(--color-night-950);
+  --color-foreground: var(--color-sand-50);
+  --color-card: var(--color-night-900);
+  --color-card-foreground: var(--color-sand-50);
+  --color-popover: var(--color-night-900);
+  --color-popover-foreground: var(--color-sand-50);
+  --color-primary: var(--color-night-300);
+  --color-primary-foreground: var(--color-night-950);
+  --color-secondary: var(--color-night-700);
+  --color-secondary-foreground: var(--color-sand-50);
+  --color-muted: var(--color-night-800);
+  --color-muted-foreground: var(--color-sand-300);
+  --color-accent: var(--color-night-700);
+  --color-accent-foreground: var(--color-sand-50);
+  --color-gold: var(--color-gold-300);
+  --color-destructive: #e8a08e;
+  --color-border: var(--color-night-700);
+  --color-input: var(--color-night-400);
+  --color-ring: var(--color-gold-300);
+  --shadow-e1: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 1px rgb(0 0 0 / 0.3);
+  --shadow-e2: 0 4px 12px rgb(0 0 0 / 0.45), 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-e3: 0 12px 32px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  /* Locale-aware font aliases: Arabic never falls back to a Latin face. */
+  html:lang(ar) {
+    --font-display: var(--font-arabic-display);
+    --font-text: var(--font-arabic-text);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Arabic script needs taller leading for Naskh and Arabic-script UI text. */
+  html:lang(ar) body {
+    line-height: 1.8;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+  }
+
+  html:lang(ar) :is(h1, h2, h3, h4) {
+    line-height: 1.35;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+}
+
+/* Reduced motion: OS preference and the in-page design toggle. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
