@@ -1,0 +1,19 @@
+# Supabase project configuration — Waha Phase 0 baseline (T5).
+# Reference: https://supabase.com/docs/guides/local-development/cli/config
+# Only non-default values are listed; the CLI fills the rest from its schema defaults.
+
+project_id = "waha"
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+# Anonymous sign-ins are the only auth entry point in Phase 0.
+enable_anonymous_sign_ins = true
+
+[auth.email]
+# No email sign-in or signup in Phase 0; waitlist confirmation emails use Resend.
+enable_signup = false
+
+[auth.rate_limit]
+# Anonymous sign-ins per hour per IP address.
+anonymous_users = 30
