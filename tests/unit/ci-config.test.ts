@@ -37,10 +37,18 @@ describe("PR CI workflow (.github/workflows/ci.yml)", () => {
     expect(ciWorkflow.concurrency?.["cancel-in-progress"]).toBe(true);
   });
 
-  it("defines the required lint, typecheck, unit, build and e2e jobs", () => {
+  it("defines the required lint, typecheck, unit, db, build and e2e jobs", () => {
     expect(Object.keys(ciWorkflow.jobs ?? {})).toEqual(
-      expect.arrayContaining(["lint", "typecheck", "unit", "build", "e2e"]),
+      expect.arrayContaining(["lint", "typecheck", "unit", "db", "build", "e2e"]),
     );
+  });
+
+  it("runs Supabase pgTAP database tests in the db job", () => {
+    const steps = ciWorkflow.jobs?.db?.steps ?? [];
+    expect(steps.some((step) => step.uses?.startsWith("supabase/setup-cli@"))).toBe(true);
+    const commands = runCommands(ciWorkflow.jobs?.db).join("\n");
+    expect(commands).toContain("supabase start");
+    expect(commands).toContain("supabase test db");
   });
 
   it("runs Vitest with coverage in the unit job", () => {
