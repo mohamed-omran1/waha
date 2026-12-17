@@ -3,15 +3,11 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(17);
 
-insert into auth.users (id, email)
+insert into auth.users (id, email, raw_user_meta_data)
 values
-  ('11111111-1111-4111-8111-111111111111', 'a@example.com'),
-  ('22222222-2222-4222-8222-222222222222', 'b@example.com');
-
-insert into public.profiles (id, locale)
-values
-  ('11111111-1111-4111-8111-111111111111', 'en'),
-  ('22222222-2222-4222-8222-222222222222', 'ar');
+  ('11111111-1111-4111-8111-111111111111', 'a@example.com', '{"locale":"en"}'::jsonb),
+  ('22222222-2222-4222-8222-222222222222', 'b@example.com', '{"locale":"ar"}'::jsonb);
+-- Profiles are provisioned by the on_auth_user_created trigger.
 
 -- anon has no table privileges at all
 set local role anon;

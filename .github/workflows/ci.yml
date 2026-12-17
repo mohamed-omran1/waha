@@ -59,11 +59,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
       - uses: supabase/setup-cli@v1
         with:
           version: 3.6.0
+      - run: npm ci
       - run: supabase start
       - run: supabase test db
+      - name: Run auth integration tests
+        run: |
+          eval "$(supabase status -o env)"
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL"
+          export NEXT_PUBLIC_SUPABASE_ANON_KEY="$ANON_KEY"
+          npm run test:integration
 
   build:
     name: build
@@ -86,7 +97,16 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
       - run: npm ci
+      - run: supabase start
+      - name: Map local Supabase env for build and tests
+        run: |
+          eval "$(supabase status -o env)"
+          echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --project=chromium
       - uses: actions/upload-artifact@v7

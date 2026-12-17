@@ -43,12 +43,28 @@ describe("PR CI workflow (.github/workflows/ci.yml)", () => {
     );
   });
 
-  it("runs Supabase pgTAP database tests in the db job", () => {
+  it("runs Supabase pgTAP and auth integration tests in the db job", () => {
     const steps = ciWorkflow.jobs?.db?.steps ?? [];
     expect(steps.some((step) => step.uses?.startsWith("supabase/setup-cli@"))).toBe(true);
+    expect(steps.some((step) => step.uses?.startsWith("actions/setup-node@"))).toBe(true);
     const commands = runCommands(ciWorkflow.jobs?.db).join("\n");
+    expect(commands).toContain("npm ci");
     expect(commands).toContain("supabase start");
     expect(commands).toContain("supabase test db");
+    expect(commands).toContain("supabase status -o env");
+    expect(commands).toContain("NEXT_PUBLIC_SUPABASE_URL");
+    expect(commands).toContain("NEXT_PUBLIC_SUPABASE_ANON_KEY");
+    expect(commands).toContain("npm run test:integration");
+  });
+
+  it("starts local Supabase and maps its env in the e2e job", () => {
+    const steps = ciWorkflow.jobs?.e2e?.steps ?? [];
+    expect(steps.some((step) => step.uses?.startsWith("supabase/setup-cli@"))).toBe(true);
+    const commands = runCommands(ciWorkflow.jobs?.e2e).join("\n");
+    expect(commands).toContain("supabase start");
+    expect(commands).toContain("supabase status -o env");
+    expect(commands).toContain("NEXT_PUBLIC_SUPABASE_URL");
+    expect(commands).toContain("NEXT_PUBLIC_SUPABASE_ANON_KEY");
   });
 
   it("runs Vitest with coverage in the unit job", () => {
@@ -80,6 +96,16 @@ describe("nightly / release E2E workflow (.github/workflows/e2e-nightly.yml)", (
   it("runs the full suite across both projects", () => {
     const commands = runCommands(nightlyWorkflow.jobs?.e2e).join("\n");
     expect(commands).toContain("--project=chromium --project=webkit");
+  });
+
+  it("starts local Supabase and maps its env before running the full suite", () => {
+    const steps = nightlyWorkflow.jobs?.e2e?.steps ?? [];
+    expect(steps.some((step) => step.uses?.startsWith("supabase/setup-cli@"))).toBe(true);
+    const commands = runCommands(nightlyWorkflow.jobs?.e2e).join("\n");
+    expect(commands).toContain("supabase start");
+    expect(commands).toContain("supabase status -o env");
+    expect(commands).toContain("NEXT_PUBLIC_SUPABASE_URL");
+    expect(commands).toContain("NEXT_PUBLIC_SUPABASE_ANON_KEY");
   });
 
   it("uploads the HTML report as an artifact", () => {

@@ -26,7 +26,16 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
       - run: npm ci
+      - run: supabase start
+      - name: Map local Supabase env for build and tests
+        run: |
+          eval "$(supabase status -o env)"
+          echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test e2e/design.spec.ts --project=chromium --update-snapshots
       - uses: actions/upload-artifact@v7

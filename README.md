@@ -21,16 +21,17 @@ The dev server is served at http://localhost:3000 by default.
 
 ## Scripts
 
-| Script              | What it does                            |
-| ------------------- | --------------------------------------- |
-| `npm run dev`       | Start the Next.js dev server            |
-| `npm run build`     | Production build                        |
-| `npm run start`     | Serve the production build              |
-| `npm run lint`      | ESLint (flat config)                    |
-| `npm run typecheck` | `tsc --noEmit`                          |
-| `npm run test`      | Vitest unit tests                       |
-| `npm run test:e2e`  | Playwright end-to-end tests             |
-| `npm run verify`    | `lint` → `typecheck` → `test` → `build` |
+| Script                     | What it does                                    |
+| -------------------------- | ----------------------------------------------- |
+| `npm run dev`              | Start the Next.js dev server                    |
+| `npm run build`            | Production build                                |
+| `npm run start`            | Serve the production build                      |
+| `npm run lint`             | ESLint (flat config)                            |
+| `npm run typecheck`        | `tsc --noEmit`                                  |
+| `npm run test`             | Vitest unit tests                               |
+| `npm run test:integration` | Vitest integration tests against local Supabase |
+| `npm run test:e2e`         | Playwright end-to-end tests                     |
+| `npm run verify`           | `lint` → `typecheck` → `test` → `build`         |
 
 ## Project layout
 

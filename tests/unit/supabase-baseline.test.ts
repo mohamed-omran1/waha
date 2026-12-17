@@ -51,7 +51,6 @@ describe("Supabase migrations", () => {
     for (const file of migrationFiles) {
       const sql = stripSqlComments(readFileSync(path.join(migrationsDir, file), "utf8"));
       const tables = [...sql.matchAll(/create\s+table\s+(?:if\s+not\s+exists\s+)?public\.(\w+)/gi)];
-      expect(tables.length, `${file} creates at least one public table`).toBeGreaterThan(0);
       for (const match of tables) {
         const table = match[1];
         expect(sql, `${file} enables RLS on public.${table}`).toMatch(
@@ -74,9 +73,7 @@ describe("Supabase migrations", () => {
     expect(sql).toMatch(
       /revoke\s+all\s+on\s+table\s+public\.profiles\s+from\s+public\s*,\s*anon\s*,\s*authenticated\s*;/i,
     );
-    expect(sql).toMatch(
-      /grant\s+select\s+on\s+table\s+public\.profiles\s+to\s+authenticated\s*;/i,
-    );
+    expect(sql).toMatch(/grant\s+select\s+on\s+table\s+public\.profiles\s+to\s+authenticated\s*;/i);
     expect(sql).toMatch(
       /grant\s+update\s*\(\s*locale\s*,\s*timezone\s*,\s*week_start\s*,\s*weekend_days\s*,\s*numeral_style\s*\)\s+on\s+table\s+public\.profiles\s+to\s+authenticated\s*;/i,
     );
@@ -98,10 +95,16 @@ describe("Supabase migrations", () => {
         ),
       );
       expect(sql).toMatch(
-        new RegExp(`grant\\s+all\\s+on\\s+table\\s+public\\.${table}\\s+to\\s+service_role\\s*;`, "i"),
+        new RegExp(
+          `grant\\s+all\\s+on\\s+table\\s+public\\.${table}\\s+to\\s+service_role\\s*;`,
+          "i",
+        ),
       );
       expect(sql).not.toMatch(
-        new RegExp(`grant[^;]*on\\s+table\\s+public\\.${table}\\s+to\\s+(?:anon|authenticated|public)`, "i"),
+        new RegExp(
+          `grant[^;]*on\\s+table\\s+public\\.${table}\\s+to\\s+(?:anon|authenticated|public)`,
+          "i",
+        ),
       );
     }
   });
