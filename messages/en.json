@@ -13,5 +13,78 @@
       "en": "English",
       "ar": "Arabic"
     }
+  },
+  "design": {
+    "meta": {
+      "title": "Design system"
+    },
+    "title": "Design system",
+    "subtitle": "Internal reference for tokens, typography, and direction-aware chrome.",
+    "palette": {
+      "title": "Palette",
+      "description": "Deep night greens and teals, warm gold, and sand neutrals. Components consume tokens only, never raw color values.",
+      "light": "Light",
+      "dark": "Dark",
+      "swatches": {
+        "background": "Canvas",
+        "card": "Surface",
+        "foreground": "Ink",
+        "muted": "Muted sand",
+        "primary": "Night teal",
+        "accent": "Soft gold",
+        "gold": "Warm gold",
+        "border": "Hairline",
+        "input": "Control border",
+        "ring": "Focus ring",
+        "destructive": "Validation"
+      }
+    },
+    "typography": {
+      "title": "Typography",
+      "description": "Fraunces and Manrope for Latin; Noto Naskh Arabic and Noto Sans Arabic for Arabic. Each locale uses its own paired display and text faces.",
+      "display": "Quiet focus, lasting growth",
+      "heading": "A sanctuary that grows with you",
+      "body": "Every session plants a little more calm. Nothing is lost when you pause.",
+      "caption": "Caption: metadata and helper text"
+    },
+    "chrome": {
+      "title": "Mirrored chrome",
+      "description": "Navigation chrome mirrors in right-to-left layouts through CSS logical properties.",
+      "progress": "Progress bar",
+      "progressSample": "Sample progress",
+      "back": "Back",
+      "slider": "Slider",
+      "play": "Play",
+      "clock": "Clock",
+      "notMirrored": "Not mirrored"
+    },
+    "direction": {
+      "title": "Direction rule",
+      "mirrorTitle": "Mirror",
+      "mirror": "Navigation, progress bars, back arrows, sliders, and other directional chrome.",
+      "noMirrorTitle": "Do not mirror",
+      "noMirror": "The world scene, play icons, clocks, chart time axes, and media."
+    },
+    "motion": {
+      "title": "Motion",
+      "description": "Durations and easings are tokens. Motion respects the operating system preference and this preview toggle.",
+      "toggle": "Reduce motion",
+      "sample": "Breathing light"
+    },
+    "elevation": {
+      "title": "Elevation",
+      "description": "Three soft shadow steps for layered light.",
+      "level1": "Level one",
+      "level2": "Level two",
+      "level3": "Level three"
+    },
+    "primitives": {
+      "title": "Primitives",
+      "description": "Button, Input, and Label are the only shadcn primitives Phase 0 needs.",
+      "button": "Primary action",
+      "outline": "Outline action",
+      "inputLabel": "Label",
+      "inputPlaceholder": "Type here"
+    }
   }
 }

@@ -23,6 +23,9 @@ next-env.d.ts
 /test-results/
 /blob-report/
 /playwright/.cache/
+# only Linux visual baselines are committed (generated in CI)
+/e2e/**/*-snapshots/*-win32.png
+/e2e/**/*-snapshots/*-darwin.png
 
 # supabase
 /supabase/.temp/
