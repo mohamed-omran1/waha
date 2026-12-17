@@ -12,13 +12,21 @@ Both workflows use Node from `.nvmrc` (`26`) and the npm cache. PR CI cancels su
 
 ## PR CI jobs (required checks)
 
-| Check       | Command                                  | Notes                                                                             |
-| ----------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
-| `lint`      | `npm run lint`                           | ESLint flat config                                                                |
-| `typecheck` | `npm run typecheck`                      | `tsc --noEmit`                                                                    |
-| `unit`      | `npm run test:coverage`                  | Vitest with v8 coverage                                                           |
-| `build`     | `npm run build`                          | Production build                                                                  |
-| `e2e`       | `npx playwright test --project=chromium` | `webServer` runs `npm run build && npm start`; uploads the HTML report on failure |
+| Check       | Command                                         | Notes                                                                                |
+| ----------- | ----------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `lint`      | `npm run lint`                                  | ESLint flat config                                                                   |
+| `typecheck` | `npm run typecheck`                             | `tsc --noEmit`                                                                       |
+| `unit`      | `npm run test:coverage`                         | Vitest with v8 coverage                                                              |
+| `db`        | `supabase test db` + `npm run test:integration` | pgTAP RLS tests, then auth integration tests against local Supabase                  |
+| `build`     | `npm run build`                                 | Production build                                                                     |
+| `e2e`       | `npx playwright test --project=chromium`        | Starts local Supabase, maps its env into the build/server; uploads report on failure |
+
+Both `e2e` and `e2e-nightly` (and `update-snapshots`) start a local Supabase
+stack and export `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+from `supabase status -o env` before building. The `db` job runs the same
+mapping for Vitest integration tests after the pgTAP suite. Locally, start
+Supabase and apply the same mapping before `npm run test:integration` or
+`npm run test:e2e`.
 
 ## Browser policy
 
