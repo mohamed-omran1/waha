@@ -128,7 +128,9 @@ describe("anonymous auth end-to-end (local Supabase)", () => {
       cookies: {
         getAll: () => [...jar].map(([name, value]) => ({ name, value })),
         setAll: (cookiesToSet, headers) => {
-          Object.assign(responseHeaders, headers);
+          for (const [key, headerValue] of Object.entries(headers)) {
+            responseHeaders[key.toLowerCase()] = headerValue;
+          }
           for (const { name, value, options } of cookiesToSet) {
             if (value) {
               jar.set(name, value);
