@@ -17,12 +17,9 @@ test("English landing exposes the approved structure and metadata", async ({ pag
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-  // Empty demo slot and waitlist form are present.
-  await expect(page.locator("#demo")).toHaveAttribute("data-demo-state", "empty");
-  await expect(page.locator("[data-demo-placeholder]")).toHaveAttribute(
-    "data-demo-placeholder",
-    "empty",
-  );
+  // Live demo starts idle and renders no placeholder.
+  await expect(page.locator('#demo [data-demo-state="idle"]')).toBeVisible();
+  await expect(page.locator("[data-demo-placeholder]")).toHaveCount(0);
   await expect(page.locator("#waitlist-email")).toBeVisible();
   await expect(page.locator("#waitlist-consent")).toBeVisible();
 
@@ -53,6 +50,8 @@ test("Arabic landing marks draft copy pending review and renders rtl", async ({ 
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator('main[data-copy-status="pending-review"]')).toBeVisible();
+  await expect(page.locator('#demo [data-demo-state="idle"]')).toBeVisible();
+  await expect(page.locator("[data-demo-placeholder]")).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${siteUrl}/ar`);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
