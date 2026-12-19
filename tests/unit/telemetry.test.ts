@@ -11,4 +11,14 @@ describe("telemetry facade", () => {
 
     fetchSpy.mockRestore();
   });
+
+  it("keeps demo events strictly local and network-free", () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+
+    expect(track("demo_started", { locale: "en" })).toBeUndefined();
+    expect(track("demo_seed_planted", { locale: "ar" })).toBeUndefined();
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    fetchSpy.mockRestore();
+  });
 });

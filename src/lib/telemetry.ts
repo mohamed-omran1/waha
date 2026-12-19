@@ -5,7 +5,7 @@ import type { AppLocale } from "@/i18n/routing";
  * and no personal data. Events only carry the active locale.
  */
 
-export type TelemetryEvent = "landing_view";
+export type TelemetryEvent = "landing_view" | "demo_started" | "demo_seed_planted";
 
 export type TelemetryProperties = {
   locale: AppLocale;
