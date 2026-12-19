@@ -54,6 +54,15 @@ confirmation email is skipped when `RESEND_API_KEY` is unset; non-production run
 log the confirmation URL for local testing instead. Arabic landing copy remains
 pending human review as tracked in `docs/copy-review.md`.
 
+## Local Gate 0 verification (T11)
+
+`npm run verify` runs the complete Gate 0 chain (logical-property check, lint,
+typecheck, unit, `supabase test db`, integration, e2e, Lighthouse). It needs a
+running local Supabase stack with env mapped from `supabase status -o env`
+and both Playwright browsers installed. On machines without Docker/WSL, run
+`npm run verify:static` locally and use the PR CI jobs for `db`, integration,
+`e2e`, and `lighthouse`. Evidence is recorded in `docs/gate-0-report.md`.
+
 ## Browser policy
 
 - **Every PR:** `chromium` only. All functional, locale and RTL specs run under `chromium` — the `chromium` Playwright project runs every spec in `e2e/` with no skips, filters or `testIgnore`. RTL specs added from T3 onward (`e2e/i18n.spec.ts`, `e2e/demo-rtl.spec.ts`) therefore run in the PR `e2e` job automatically.

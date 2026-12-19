@@ -28,11 +28,14 @@ The dev server is served at http://localhost:3000 by default.
 | `npm run start`            | Serve the production build                      |
 | `npm run lint`             | ESLint (flat config)                            |
 | `npm run typecheck`        | `tsc --noEmit`                                  |
-| `npm run test`             | Vitest unit tests                               |
-| `npm run test:integration` | Vitest integration tests against local Supabase |
-| `npm run test:e2e`         | Playwright end-to-end tests                     |
-| `npm run lighthouse`       | Lighthouse CI audits against production build   |
-| `npm run verify`           | `lint` → `typecheck` → `test` → `build`         |
+| `npm run test`              | Vitest unit tests                               |
+| `npm run test:db`           | pgTAP RLS tests (`supabase test db`)            |
+| `npm run test:integration`  | Vitest integration tests against local Supabase |
+| `npm run test:e2e`          | Playwright end-to-end tests                     |
+| `npm run capture:gate-evidence` | Capture Gate 0 landing screenshots          |
+| `npm run lighthouse`        | Lighthouse CI audits against production build   |
+| `npm run verify:static`     | `lint:logical` → `lint` → `typecheck` → `test` → `build` |
+| `npm run verify`            | Full Gate 0 chain: static checks + `test:db` → `test:integration` → `test:e2e` → `lighthouse` |
 
 ## Project layout
 
@@ -41,6 +44,14 @@ The dev server is served at http://localhost:3000 by default.
 - `messages/` — `en` / `ar` message files (added in T3)
 - `docs/` — runbooks and decision notes
 - `PRD.md`, `AGENTS.md` — product spec and binding project rules
+
+`npm run verify` runs the full Gate 0 chain and needs a running local Supabase
+stack (`supabase start`), its env mapped from `supabase status -o env`
+(`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY`), and Playwright browsers installed
+(`npx playwright install chromium webkit`). On machines without Docker, run
+`npm run verify:static` locally and rely on CI for `db`, integration, `e2e` and
+`lighthouse`. See `docs/gate-0-report.md` for the Gate 0 evidence pack.
 
 ## Environment variables
 

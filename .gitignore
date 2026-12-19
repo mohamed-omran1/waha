@@ -19,6 +19,7 @@ next-env.d.ts
 
 # testing
 /coverage
+/.lighthouseci/
 /playwright-report/
 /test-results/
 /blob-report/
