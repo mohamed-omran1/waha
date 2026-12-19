@@ -64,7 +64,7 @@ export function ConfirmForm({ token }: { token: string }) {
         type="submit"
         size="lg"
         disabled={isPending}
-        className="h-11 w-full px-5 text-body sm:w-auto sm:self-start"
+        className="h-11 w-full px-5 text-[length:var(--text-body)] sm:w-auto sm:self-start"
       >
         {isPending ? t("confirming") : t("button")}
       </Button>

@@ -133,7 +133,10 @@ export default async function LandingPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href="#waitlist"
-                  className={cn(buttonVariants({ size: "lg" }), "h-11 px-5 text-body")}
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "h-11 px-5 text-[length:var(--text-body)]",
+                  )}
                 >
                   {t("hero.primaryCta")}
                 </a>
@@ -141,7 +144,7 @@ export default async function LandingPage() {
                   href="#demo"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "lg" }),
-                    "h-11 px-5 text-body",
+                    "h-11 px-5 text-[length:var(--text-body)]",
                   )}
                 >
                   {t("hero.secondaryCta")}

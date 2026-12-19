@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +13,10 @@ export function WaitlistForm() {
   const t = useTranslations("waitlist");
   const locale = useLocale() as AppLocale;
   const [state, formAction, isPending] = useActionState(submitWaitlist, INITIAL_WAITLIST_STATE);
+  // React resets uncontrolled form fields after a form action completes. Keep
+  // the email and consent controlled so validation errors never wipe input.
+  const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
 
   const error = state.status === "error" ? state.error : null;
   const emailError = error === "invalid_email";
@@ -50,11 +54,13 @@ export function WaitlistForm() {
           placeholder={t("form.emailPlaceholder")}
           maxLength={254}
           required
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
           aria-invalid={emailError || undefined}
           aria-describedby={
             emailError ? "waitlist-email-hint waitlist-email-error" : "waitlist-email-hint"
           }
-          className="h-11 bg-background px-3 text-body md:text-body"
+          className="h-11 bg-background px-3 text-[length:var(--text-body)]"
         />
         <p id="waitlist-email-hint" className="text-caption text-muted-foreground">
           {t("form.emailHint")}
@@ -78,6 +84,8 @@ export function WaitlistForm() {
             type="checkbox"
             value="true"
             required
+            checked={consent}
+            onChange={(event) => setConsent(event.target.checked)}
             aria-invalid={consentError || undefined}
             aria-describedby={consentError ? "waitlist-consent-error" : undefined}
             className="mt-1 size-4 shrink-0 accent-primary"
@@ -118,7 +126,7 @@ export function WaitlistForm() {
           type="submit"
           size="lg"
           disabled={isPending}
-          className="h-11 w-full px-5 text-body sm:w-auto sm:self-start"
+          className="h-11 w-full px-5 text-[length:var(--text-body)] sm:w-auto sm:self-start"
         >
           {isPending ? t("form.submitting") : t("form.submit")}
         </Button>

@@ -53,6 +53,7 @@ test("waitlist form validates accessibly and returns a generic success", async (
   await page.locator("#waitlist-email").fill(email);
   await page.locator("#waitlist form button[type=submit]").click();
   await expect(page.locator("#waitlist-consent-error")).toBeVisible();
+  await expect(page.locator("#waitlist-email")).toHaveValue(email);
 
   // Consent completed.
   await page.locator("#waitlist-consent").check();
