@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Heart, Lock, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AnonymousAuthProvider } from "@/components/auth/anonymous-auth-provider";
+import { DemoSeed } from "@/components/demo/demo-seed";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { WaitlistForm } from "@/components/waitlist/waitlist-form";
 import { buttonVariants } from "@/components/ui/button";
@@ -187,7 +188,6 @@ export default async function LandingPage() {
           <section
             id="demo"
             aria-labelledby="demo-title"
-            data-demo-state="empty"
             className="border-b border-border bg-background"
           >
             <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-16 sm:py-20">
@@ -200,12 +200,7 @@ export default async function LandingPage() {
                 </h2>
                 <p className="text-body text-muted-foreground">{t("demo.body")}</p>
               </div>
-              <div
-                data-demo-placeholder="empty"
-                className="flex min-h-56 items-center justify-center rounded-2xl border border-dashed border-input bg-card p-8 text-center shadow-e1"
-              >
-                <p className="text-body text-muted-foreground">{t("demo.placeholder")}</p>
-              </div>
+              <DemoSeed locale={locale} />
             </div>
           </section>
 

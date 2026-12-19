@@ -51,8 +51,21 @@
     "demo": {
       "eyebrow": "Live demo",
       "title": "A quiet corner to try Waha",
-      "body": "The interactive demo is still being prepared. This space is reserved for the first focus session preview.",
-      "placeholder": "Demo placeholder"
+      "body": "Plant a seed and watch a twenty-second session. No signup, no email.",
+      "start": "Plant a seed",
+      "startHint": "Takes 20 seconds.",
+      "progressLabel": "Session progress",
+      "stages": {
+        "planted": "Your seed is settling into the sand.",
+        "sprout": "A first leaf opens toward the light.",
+        "grown": "Your palm is finding its shape."
+      },
+      "complete": {
+        "title": "It grew.",
+        "body": "That is one session. In Waha, every session you show up for adds to a world that is always yours — and nothing you grow ever dies.",
+        "cta": "Join the waitlist"
+      },
+      "replay": "Plant another seed"
     },
     "footer": {
       "navLabel": "Footer",

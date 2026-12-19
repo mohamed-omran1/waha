@@ -1,6 +1,6 @@
 # Waitlist copy review
 
-_Phase 0 · T7 · last updated 2026-12-19_
+_Phase 0 · T7–T8 · last updated 2026-12-19_
 
 The Arabic copy in `messages/ar.json` is a complete **draft** for launch parity
 and is marked as pending human review. The landing page root carries
@@ -48,8 +48,17 @@ to founder copy edits, but do not carry the pending-review marker.
 | `landing.pillars.social.body` | رافق الآخرين في التركيز متى شئت. لا كاميرا إلزامية، ولا حجوزات إلزامية، ولا لوم على الانصراف. |
 | `landing.demo.eyebrow` | تجربة مباشرة |
 | `landing.demo.title` | زاوية هادئة لتجربة واحة |
-| `landing.demo.body` | لا تزال التجربة التفاعلية قيد الإعداد. هذه المساحة محجوزة لمعاينة أول جلسة تركيز. |
-| `landing.demo.placeholder` | مساحة التجربة |
+| `landing.demo.body` | ازرع بذرة وشاهد جلسة تركيز مدتها عشرون ثانية. بلا تسجيل، وبلا بريد إلكتروني. |
+| `landing.demo.start` | ازرع بذرة |
+| `landing.demo.startHint` | تستغرق عشرين ثانية. |
+| `landing.demo.progressLabel` | تقدّم الجلسة |
+| `landing.demo.stages.planted` | بذرتك تستقر في الرمل. |
+| `landing.demo.stages.sprout` | أول ورقة تتفتح نحو الضوء. |
+| `landing.demo.stages.grown` | نخلتك تتخذ شكلها. |
+| `landing.demo.complete.title` | لقد نمت. |
+| `landing.demo.complete.body` | تلك جلسة واحدة. في واحة، كل جلسة تحضرها تضيف إلى عالم يبقى لك، ولا يضيع ما زرعته أبدًا. |
+| `landing.demo.complete.cta` | انضم إلى قائمة الانتظار |
+| `landing.demo.replay` | ازرع بذرة أخرى |
 | `landing.footer.navLabel` | تذييل الصفحة |
 | `landing.footer.tagline` | ملاذ هادئ للتركيز ينمو معك. |
 | `landing.footer.privacy` | الخصوصية |

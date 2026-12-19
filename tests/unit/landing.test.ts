@@ -21,7 +21,8 @@ describe("landing and waitlist architecture", () => {
     expect(page).toContain('data-copy-status={copyStatus === "pending-review" ? copyStatus : undefined}');
     expect(page).toContain('track("landing_view", { locale })');
     expect(page).toContain('id="demo"');
-    expect(page).toContain('data-demo-state="empty"');
+    expect(page).toContain("<DemoSeed");
+    expect(page).not.toContain("data-demo-placeholder");
     expect(read("docs/copy-review.md")).toContain("pending-review");
   });
 
@@ -88,7 +89,19 @@ describe("landing and waitlist architecture", () => {
     expect(read("src/lib/telemetry.ts")).not.toMatch(/fetch\(|XMLHttpRequest|posthog|segment/i);
   });
 
-  it("keeps the demo slot empty and robot/sitemap exclusions in place", () => {
+  it("keeps the demo client-only with no network or account wiring", () => {
+    const page = read("src/app/[locale]/(marketing)/page.tsx");
+    expect(page).toContain("<DemoSeed");
+    expect(page).not.toContain("data-demo-placeholder");
+
+    const seed = read("src/components/demo/demo-seed.tsx");
+    expect(seed).not.toMatch(/fetch\(|XMLHttpRequest|supabase/i);
+
+    const timeline = read("src/features/demo/timeline.ts");
+    expect(timeline).not.toMatch(/\b(?:document|window|fetch|XMLHttpRequest|localStorage)\b/);
+  });
+
+  it("keeps robot/sitemap exclusions in place", () => {
     const robots = read("src/app/robots.ts");
     expect(robots).toContain("/*/design");
     expect(robots).toContain("/*/waitlist/confirm");
