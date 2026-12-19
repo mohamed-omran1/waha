@@ -39,6 +39,8 @@ describe("pinned toolchain", () => {
     expect(devDeps["@playwright/test"]).toBe("1.66.0");
     expect(devDeps["eslint"]).toBe("10.17.0");
     expect(devDeps["prettier"]).toBe("3.10.3");
+    expect(deps.zod).toBe("4.6.7");
+    expect(devDeps["@lhci/cli"]).toBe("0.18.0");
     for (const [name, version] of [...Object.entries(deps), ...Object.entries(devDeps)]) {
       expect(version.startsWith("^") || version.startsWith("~"), `${name} range`).toBe(false);
     }

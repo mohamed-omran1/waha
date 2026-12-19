@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
+  // OG images read their static TTF copies from public/fonts/og at runtime.
+  outputFileTracingIncludes: {
+    "/api/og/[locale]": ["./public/fonts/og/**/*"],
+  },
 };
 
 export default withNextIntl(nextConfig);

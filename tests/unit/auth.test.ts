@@ -141,11 +141,24 @@ describe("anonymous auth architecture", () => {
     }
   });
 
-  it("never references the service-role key in app code", () => {
+  it("never references the service-role key outside the server-only waitlist service", () => {
+    const allowed = new Set(["src/features/waitlist/service.ts"]);
+
     for (const file of listSourceFiles("src")) {
+      if (allowed.has(file.replaceAll("\\", "/"))) continue;
       const source = readSource(file);
       expect(source, file).not.toMatch(/SUPABASE_SERVICE_ROLE_KEY|service_role/);
     }
+
+    const service = readSource("src/features/waitlist/service.ts");
+    expect(service.startsWith('import "server-only";')).toBe(true);
+    expect(service).toContain("SUPABASE_SERVICE_ROLE_KEY");
+    expect(readSource("src/features/waitlist/action.ts")).not.toContain(
+      "SUPABASE_SERVICE_ROLE_KEY",
+    );
+    expect(readSource("src/components/waitlist/waitlist-form.tsx")).not.toContain(
+      "SUPABASE_SERVICE_ROLE_KEY",
+    );
   });
 
   it("hardens the server-managed profile provisioning trigger", () => {

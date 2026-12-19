@@ -70,4 +70,21 @@ describe("self-hosted fonts", () => {
       expect(fontFiles).toContain(file);
     }
   });
+
+  it("keeps static OG font copies and licences under public/fonts/og", () => {
+    const ogDir = path.join(root, "public/fonts/og");
+    for (const file of [
+      "fraunces-latin-700.ttf",
+      "manrope-latin-500.ttf",
+      "noto-naskh-arabic-700.ttf",
+      "noto-sans-arabic-400.ttf",
+      "OFL-Fraunces.txt",
+      "OFL-Manrope.txt",
+      "OFL-NotoNaskhArabic.txt",
+      "OFL-NotoSansArabic.txt",
+    ]) {
+      expect(existsSync(path.join(ogDir, file)), file).toBe(true);
+    }
+    expect(readFileSync(path.join(root, "docs/fonts.md"), "utf8")).toContain("public/fonts/og");
+  });
 });
