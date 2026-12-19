@@ -141,8 +141,11 @@ describe("anonymous auth architecture", () => {
     }
   });
 
-  it("never references the service-role key outside the server-only waitlist service", () => {
-    const allowed = new Set(["src/features/waitlist/service.ts"]);
+  it("never references the service-role key outside server-only service modules", () => {
+    const allowed = new Set([
+      "src/features/waitlist/service.ts",
+      "src/features/payments/paddle.ts",
+    ]);
 
     for (const file of listSourceFiles("src")) {
       if (allowed.has(file.replaceAll("\\", "/"))) continue;
@@ -150,13 +153,18 @@ describe("anonymous auth architecture", () => {
       expect(source, file).not.toMatch(/SUPABASE_SERVICE_ROLE_KEY|service_role/);
     }
 
-    const service = readSource("src/features/waitlist/service.ts");
-    expect(service.startsWith('import "server-only";')).toBe(true);
-    expect(service).toContain("SUPABASE_SERVICE_ROLE_KEY");
+    for (const file of allowed) {
+      const service = readSource(file);
+      expect(service.startsWith('import "server-only";'), file).toBe(true);
+      expect(service, file).toContain("SUPABASE_SERVICE_ROLE_KEY");
+    }
     expect(readSource("src/features/waitlist/action.ts")).not.toContain(
       "SUPABASE_SERVICE_ROLE_KEY",
     );
     expect(readSource("src/components/waitlist/waitlist-form.tsx")).not.toContain(
+      "SUPABASE_SERVICE_ROLE_KEY",
+    );
+    expect(readSource("src/app/api/webhooks/paddle/route.ts")).not.toContain(
       "SUPABASE_SERVICE_ROLE_KEY",
     );
   });
