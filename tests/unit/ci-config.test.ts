@@ -37,13 +37,13 @@ describe("PR CI workflow (.github/workflows/ci.yml)", () => {
     expect(ciWorkflow.concurrency?.["cancel-in-progress"]).toBe(true);
   });
 
-  it("defines the required lint, typecheck, unit, db, build and e2e jobs", () => {
+  it("defines the required lint, typecheck, unit, db, build, e2e and lighthouse jobs", () => {
     expect(Object.keys(ciWorkflow.jobs ?? {})).toEqual(
-      expect.arrayContaining(["lint", "typecheck", "unit", "db", "build", "e2e"]),
+      expect.arrayContaining(["lint", "typecheck", "unit", "db", "build", "e2e", "lighthouse"]),
     );
   });
 
-  it("runs Supabase pgTAP and auth integration tests in the db job", () => {
+  it("runs Supabase pgTAP and auth/waitlist integration tests in the db job", () => {
     const steps = ciWorkflow.jobs?.db?.steps ?? [];
     expect(steps.some((step) => step.uses?.startsWith("supabase/setup-cli@"))).toBe(true);
     expect(steps.some((step) => step.uses?.startsWith("actions/setup-node@"))).toBe(true);
@@ -54,6 +54,7 @@ describe("PR CI workflow (.github/workflows/ci.yml)", () => {
     expect(commands).toContain("supabase status -o env");
     expect(commands).toContain("NEXT_PUBLIC_SUPABASE_URL");
     expect(commands).toContain("NEXT_PUBLIC_SUPABASE_ANON_KEY");
+    expect(commands).toContain('SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY"');
     expect(commands).toContain("npm run test:integration");
   });
 
@@ -65,6 +66,20 @@ describe("PR CI workflow (.github/workflows/ci.yml)", () => {
     expect(commands).toContain("supabase status -o env");
     expect(commands).toContain("NEXT_PUBLIC_SUPABASE_URL");
     expect(commands).toContain("NEXT_PUBLIC_SUPABASE_ANON_KEY");
+    expect(commands).toContain("SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY");
+  });
+
+  it("maps NEXT_PUBLIC_SITE_URL for production builds", () => {
+    const env = (ciWorkflow as Workflow & { env?: Record<string, string> }).env;
+    expect(env?.NEXT_PUBLIC_SITE_URL).toBe("http://localhost:3000");
+  });
+
+  it("runs Lighthouse against the production build on every PR", () => {
+    const commands = runCommands(ciWorkflow.jobs?.lighthouse).join("\n");
+    expect(commands).toContain("supabase start");
+    expect(commands).toContain("SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY");
+    expect(commands).toContain("npm run build");
+    expect(commands).toContain("npm run lighthouse");
   });
 
   it("runs Vitest with coverage in the unit job", () => {
@@ -106,6 +121,12 @@ describe("nightly / release E2E workflow (.github/workflows/e2e-nightly.yml)", (
     expect(commands).toContain("supabase status -o env");
     expect(commands).toContain("NEXT_PUBLIC_SUPABASE_URL");
     expect(commands).toContain("NEXT_PUBLIC_SUPABASE_ANON_KEY");
+    expect(commands).toContain("SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY");
+  });
+
+  it("maps NEXT_PUBLIC_SITE_URL for the production build", () => {
+    const env = (nightlyWorkflow as Workflow & { env?: Record<string, string> }).env;
+    expect(env?.NEXT_PUBLIC_SITE_URL).toBe("http://localhost:3000");
   });
 
   it("uploads the HTML report as an artifact", () => {

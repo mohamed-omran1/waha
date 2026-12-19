@@ -31,6 +31,7 @@ The dev server is served at http://localhost:3000 by default.
 | `npm run test`             | Vitest unit tests                               |
 | `npm run test:integration` | Vitest integration tests against local Supabase |
 | `npm run test:e2e`         | Playwright end-to-end tests                     |
+| `npm run lighthouse`       | Lighthouse CI audits against production build   |
 | `npm run verify`           | `lint` → `typecheck` → `test` → `build`         |
 
 ## Project layout

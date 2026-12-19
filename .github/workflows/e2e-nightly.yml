@@ -16,6 +16,7 @@ permissions:
 
 env:
   NEXT_TELEMETRY_DISABLED: "1"
+  NEXT_PUBLIC_SITE_URL: "http://localhost:3000"
 
 jobs:
   e2e:
@@ -37,6 +38,7 @@ jobs:
           eval "$(supabase status -o env)"
           echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
           echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+          echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
       - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test --project=chromium --project=webkit
       - uses: actions/upload-artifact@v7

@@ -28,6 +28,32 @@ mapping for Vitest integration tests after the pgTAP suite. Locally, start
 Supabase and apply the same mapping before `npm run test:integration` or
 `npm run test:e2e`.
 
+## Lighthouse CI
+
+`npm run lighthouse` runs `@lhci/cli` (`lhci autorun`) against the production server
+at `http://localhost:3000/en` and `http://localhost:3000/ar` using
+`lighthouserc.json`. The PR `lighthouse` job starts local Supabase, maps its env
+(`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and
+`SUPABASE_SERVICE_ROLE_KEY`), builds, and runs the audits. Budgets enforced as errors:
+
+- performance score `>= 0.9`
+- accessibility score `= 1`
+- LCP `<= 2000ms`, CLS `<= 0.1`, TBT `<= 200ms`
+
+The job stays on PRs initially. Revisit moving it to nightly / pre-release only if it
+proves flaky or slow on CI runners; if it moves, keep it required before release.
+
+## Environment mapping (T7)
+
+All workflows set `NEXT_PUBLIC_SITE_URL=http://localhost:3000` at the workflow level
+so production builds have a canonical origin. The `db`, `e2e`, `e2e-nightly`,
+`update-snapshots` and `lighthouse` jobs map local Supabase keys from
+`supabase status -o env`, including `SUPABASE_SERVICE_ROLE_KEY` (used only by
+server-side waitlist feature code and integration/E2E tests). The waitlist
+confirmation email is skipped when `RESEND_API_KEY` is unset; non-production runs
+log the confirmation URL for local testing instead. Arabic landing copy remains
+pending human review as tracked in `docs/copy-review.md`.
+
 ## Browser policy
 
 - **Every PR:** `chromium` only. All functional, locale and RTL specs run under `chromium` — the `chromium` Playwright project runs every spec in `e2e/` with no skips, filters or `testIgnore`. RTL specs added from T3 onward (`e2e/i18n.spec.ts`, `e2e/demo-rtl.spec.ts`) therefore run in the PR `e2e` job automatically.
