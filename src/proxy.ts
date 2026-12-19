@@ -49,6 +49,13 @@ export default async function proxy(request: NextRequest) {
     }
   });
 
+  // Confirmation links carry a one-time token in the query string: never
+  // cache the response and never send the URL in a Referer header.
+  if (request.nextUrl.pathname.includes("waitlist/confirm")) {
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Referrer-Policy", "no-referrer");
+  }
+
   return response;
 }
 

@@ -85,3 +85,30 @@ requires replacing the `.woff2` files in `public/fonts/` and the declarations in
 - `e2e/design.spec.ts` — design pages make no remote requests; axe passes AA.
 - Built output check: `next build` emits only `_next/static/media/*.woff2` files and
   Next preloads Manrope only.
+
+## Open Graph image fonts (`public/fonts/og/`)
+
+The Open Graph / Twitter image route at `src/app/api/og/[locale]/route.tsx` uses
+Next.js's built-in `next/og` (`ImageResponse`) and loads static, non-subsettable TTF
+copies from `public/fonts/og/`:
+
+| File                          | Source face                     | Weight | Use                         |
+| ----------------------------- | ------------------------------- | ------ | --------------------------- |
+| `fraunces-latin-700.ttf`      | Fraunces variable               | 700    | Latin wordmark              |
+| `manrope-latin-500.ttf`       | Manrope variable                | 500    | Latin tagline and metadata  |
+| `noto-naskh-arabic-700.ttf`   | Noto Naskh Arabic               | 700    | Arabic wordmark             |
+| `noto-sans-arabic-400.ttf`    | Noto Sans Arabic                | 400    | Arabic tagline and metadata |
+
+The TTF copies were derived from the self-hosted WOFF2 files with `fontTools` +
+`brotli` (variable instances pinned to the weights above) solely for server-side OG
+rasterization. The two Arabic copies are further adapted to `next/og`'s built-in text
+engine, which does not implement every GSUB lookup: joining and required-ligature
+`MultipleSubst` lookups are rewritten as `SingleSubst` entries, with multi-glyph
+sequences (marks and the two-part final kaf) flattened into single glyphs using the
+GPOS mark-base anchors; contextual lookups the engine rejects (`LookupType` 5 and 6
+format 1) are replaced with no-op single substitutions. The Latin copies are
+unmodified. These changes affect only OG image rendering, not the self-hosted WOFF2
+files served to browsers. The matching SIL OFL 1.1 licence texts are copied
+alongside them in `public/fonts/og/`. No extra OG package or remote font request is
+added, and the client pages never load these TTF files. `next.config.ts` traces
+`public/fonts/og/**/*` into the OG route's deployment bundle.
