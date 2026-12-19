@@ -21,7 +21,8 @@ describe("landing and waitlist architecture", () => {
     expect(page).toContain('data-copy-status={copyStatus === "pending-review" ? copyStatus : undefined}');
     expect(page).toContain('track("landing_view", { locale })');
     expect(page).toContain('id="demo"');
-    expect(page).toContain('data-demo-state="empty"');
+    expect(page).toContain("<DemoSeed");
+    expect(page).not.toContain("data-demo-placeholder");
     expect(read("docs/copy-review.md")).toContain("pending-review");
   });
 
