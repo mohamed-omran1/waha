@@ -45,6 +45,22 @@ T8 demo PR [#8](https://github.com/mohamed-omran1/waha/pull/8)
 T10 webhook PR [#9](https://github.com/mohamed-omran1/waha/pull/9)
 ([run 50481485358](https://github.com/mohamed-omran1/waha/actions/runs/50481485358)) — all green.
 
+### Branch CI run (`phase0/11-gate-0`, PR #10)
+
+Run [`50492608009`](https://github.com/mohamed-omran1/waha/actions/runs/50492608009)
+on `phase0/11-gate-0` at `16428fe` (T11 PR [#10](https://github.com/mohamed-omran1/waha/pull/10)) —
+**all jobs passed**:
+
+| Job | Result |
+| --- | --- |
+| `lint` | [success](https://github.com/mohamed-omran1/waha/actions/runs/50492608009/job/155798346887) |
+| `typecheck` | [success](https://github.com/mohamed-omran1/waha/actions/runs/50492608009/job/155798346939) |
+| `unit` | [success](https://github.com/mohamed-omran1/waha/actions/runs/50492608009/job/155798346917) |
+| `db` | [success](https://github.com/mohamed-omran1/waha/actions/runs/50492608009/job/155798346789) |
+| `build` | [success](https://github.com/mohamed-omran1/waha/actions/runs/50492608009/job/155798346561) |
+| `e2e` | [success](https://github.com/mohamed-omran1/waha/actions/runs/50492608009/job/155798347041) |
+| `lighthouse` | [success](https://github.com/mohamed-omran1/waha/actions/runs/50492608009/job/155798346852) |
+
 ## Verification chain
 
 `npm run verify` is now the full Gate 0 chain and runs in this order:
